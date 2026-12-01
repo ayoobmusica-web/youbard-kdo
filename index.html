@@ -130,6 +130,84 @@ main{padding:0 24px;text-align:center}
 @keyframes balance{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 @keyframes pt{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
 @keyframes neige{to{transform:translate3d(var(--dx),110vh,0)}}
+
+/* ===== Décembre : réservation télécabine ===== */
+.dc{position:fixed;inset:0;z-index:75;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.dc[hidden]{display:none}
+.dc .barre{position:sticky;top:0;z-index:3;background:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px 10px;border-bottom:2px solid #111}
+.dc .barre button{background:none;border:0;font:900 26px/1 'Gravur';color:#111;width:34px;height:34px;cursor:pointer;padding:0}
+.dc .barre button[hidden]{visibility:hidden;display:block}
+.dc .etapes{flex:1;display:flex;gap:6px;justify-content:center}
+.dc .etapes i{width:30px;height:6px;border-radius:3px;background:#e2e2e2;transition:background .3s}
+.dc .etapes i.ok{background:#111}
+.dc .pg{max-width:460px;margin:0 auto;padding:20px 20px 40px;text-align:center}
+.dc .pg[hidden]{display:none}
+.dc .pg.entre{animation:dcin .35s ease-out}
+.dc .kick{font:700 15px 'Gravur';letter-spacing:.16em;text-transform:uppercase;color:#777}
+.dc .lettre{font:700 25px/1.22 'Gravur';margin-top:14px;text-wrap:pretty}
+.dc .lettre b{font-weight:900}
+.dc .portrait{margin:20px auto 0;width:78%;border-radius:18px;overflow:hidden;border:3px solid #111;transform:rotate(-2deg);box-shadow:8px 8px 0 #FFD43B}
+.dc .portrait img{display:block;width:100%;height:auto}
+.dc .suite{display:block;width:100%;margin-top:26px;background:#111;color:#fff;border:0;border-radius:16px;font:900 30px/1 'Gravur';
+  letter-spacing:.04em;padding:22px 10px 19px;box-shadow:0 7px 0 #FFD43B;cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:none}
+.dc .suite:active{transform:translateY(4px);box-shadow:0 3px 0 #FFD43B}
+.dc .suite:disabled{background:#cfcfcf;box-shadow:0 7px 0 #ececec;cursor:default}
+.dc .suite.jaune{background:#FFD43B;color:#111;box-shadow:0 7px 0 #111}
+.dc .intro{font:700 23px/1.25 'Gravur';margin-top:24px;text-wrap:balance}
+.dc .scene{margin:22px -20px 0;height:190px;position:relative;overflow:hidden;background:linear-gradient(#dff1ff,#fff)}
+.dc .scene svg{position:absolute;inset:0;width:100%;height:100%}
+.dc .scene .cabine{animation:monte 6s ease-in-out infinite}
+.dc .gros{font:900 64px/.92 'Gravur';text-transform:uppercase;margin-top:18px}
+.dc .gros span{display:inline-block;opacity:0;animation:mot .5s cubic-bezier(.2,1.5,.4,1) forwards}
+.dc .gros span.jaune{background:#FFD43B;padding:0 8px;border-radius:8px}
+.dc .apres{opacity:0;animation:dcin .4s ease-out forwards;animation-delay:2.4s}
+.dc h2{font:900 46px/.95 'Gravur';text-transform:uppercase;margin-top:6px}
+.dc .galerie{margin:18px -20px 0;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 6px;scrollbar-width:none}
+.dc .galerie::-webkit-scrollbar{display:none}
+.dc .galerie img{flex:0 0 86%;width:86%;height:300px;object-fit:cover;border-radius:16px;scroll-snap-align:center;border:3px solid #111}
+.dc .points{display:flex;justify-content:center;gap:7px;margin-top:10px}
+.dc .points i{width:8px;height:8px;border-radius:50%;background:#d5d5d5}
+.dc .points i.ok{background:#111}
+.dc .texte{font:400 19px/1.3 'Gravur';margin-top:16px;text-wrap:balance}
+.dc .adresse{display:block;margin-top:20px;border:3px solid #111;border-radius:16px;overflow:hidden;text-decoration:none;color:#111;text-align:left}
+.dc .adresse img{display:block;width:100%;height:190px;object-fit:cover}
+.dc .adresse div{padding:12px 14px 13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dc .adresse b{display:block;font:900 22px/1 'Gravur'}
+.dc .adresse span{display:block;font:400 16px/1.25 'Gravur';margin-top:4px}
+.dc .adresse em{font:900 15px 'Gravur';font-style:normal;background:#FFD43B;border-radius:8px;padding:8px 10px 6px;white-space:nowrap}
+.dc .mois{margin-top:18px;border:3px solid #111;border-radius:16px;padding:12px 12px 10px}
+.dc .mois h3{font:900 20px 'Gravur';letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:0 4px}
+.dc .grille{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+
+.dc .grille button,.dc .grille span{height:40px;border-radius:10px;font:700 18px/40px 'Gravur';color:#c9c9c9;background:none;border:0;padding:0}
+.dc .grille .js{font:700 12px/22px 'Gravur';color:#999;padding:0;height:22px}
+.dc .grille button{color:#111;background:#FFF3C4;border:2px solid #FFD43B;line-height:36px;cursor:pointer;font-weight:900}
+.dc .grille button.sel{background:#111;border-color:#111;color:#FFD43B}
+.dc .choisi{font:900 22px/1.2 'Gravur';margin-top:16px;min-height:27px}
+.dc .dodo{display:flex;align-items:center;gap:14px;margin-top:18px;padding:16px;border:3px solid #111;border-radius:16px;text-align:left;cursor:pointer;
+  font:700 19px/1.25 'Gravur';-webkit-tap-highlight-color:transparent}
+.dc .dodo input{position:absolute;opacity:0;pointer-events:none}
+.dc .dodo .case{flex:0 0 32px;height:32px;border:3px solid #111;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center}
+.dc .dodo .case svg{width:22px;height:22px;opacity:0;transition:opacity .15s}
+.dc .dodo input:checked + .case{background:#FFD43B}
+.dc .dodo input:checked + .case svg{opacity:1}
+.dc .billet{margin-top:20px;border:3px solid #111;border-radius:18px;overflow:hidden;text-align:left;animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.dc .billet .h{background:#111;color:#fff;padding:16px 16px 14px}
+.dc .billet .h span{font:700 13px 'Gravur';letter-spacing:.16em;color:#FFD43B;text-transform:uppercase}
+.dc .billet .h b{display:block;font:900 34px/1 'Gravur';text-transform:uppercase;margin-top:4px}
+.dc .billet ul{list-style:none;padding:6px 16px 10px}
+.dc .billet li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1.5px dashed #cfcfcf;font:700 18px/1.2 'Gravur';text-align:right}
+.dc .billet li:last-child{border-bottom:0}
+.dc .billet li span{font:700 13px 'Gravur';letter-spacing:.14em;text-transform:uppercase;color:#777;text-align:left;padding-top:3px}
+.dc .note{font:400 16px/1.3 'Gravur';color:#666;margin-top:14px}
+.dc .lien{display:inline-block;margin-top:18px;font:700 17px 'Gravur';color:#111;background:none;border:0;text-decoration:underline;cursor:pointer}
+.resa-mini{margin-top:18px;border:3px solid #111;border-radius:14px;padding:12px 14px;text-align:left;display:flex;gap:12px;align-items:center}
+.resa-mini b{display:block;font:900 20px/1.1 'Gravur'}
+.resa-mini span{display:block;font:700 13px 'Gravur';letter-spacing:.14em;color:#777;text-transform:uppercase}
+.resa-mini i{flex:0 0 12px;height:12px;border-radius:50%;background:#FFD43B;border:2px solid #111}
+@keyframes dcin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes mot{from{opacity:0;transform:scale(.4) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes monte{0%{transform:translate(-120px,70px)}50%{transform:translate(180px,-35px)}100%{transform:translate(-120px,70px)}}
 </style>
 </head>
 <body>
@@ -145,7 +223,7 @@ main{padding:0 24px;text-align:center}
     <button class="ib" id="installer-ok" type="button" hidden>Installer</button>
     <button class="ix" id="installer-x" type="button" aria-label="Fermer">×</button>
   </div>
-  <div class="ver">v10</div>
+  <div class="ver">v11</div>
 </div>
 
 <script>
@@ -154,7 +232,7 @@ main{padding:0 24px;text-align:center}
    Le cadeau d'un mois n'est ajouté ici que le jour où il s'ouvre. */
 const KDO = {
 novembre: {picto: "elle", enigme: "C'est beau, c'est lisse, mais c'est sensible au froid et ça a tendance à saouler l'hiver!", cadeau: {reserver: "https://www.salonkee.ch/salon/glow-geneve", bon: {pdf: "cadeau-novembre.pdf", nom: "Bon-cadeau-Glow-Geneve.pdf"}, bonus: {titre: "Zalando", image: "assets/zalando-novembre.webp", code: "P3YM-TNUD-F3YS-3TCF", lien: "https://www.zalando.ch"}}},
-decembre: {picto: "elle+moi", enigme: "Qui a dit que les télécabines ne servaient qu'à monter faire du ski?", cadeau: null},
+decembre: {picto: "elle+moi", enigme: "Qui a dit que les télécabines ne servaient qu'à monter faire du ski?", cadeau: {experience: "telecabine"}},
 janvier: {picto: "elle+moi", enigme: "Waf waf waf waf dans la neige", cadeau: null},
 fevrier: {picto: "3filles+moi", enigme: "À 4 cerveaux on réfléchit mieux… normalement…", cadeau: null},
 mars: {picto: "elle+moi", enigme: "Pas besoin d'aller bien loin pour une retraite spirituelle…", cadeau: null},
@@ -239,6 +317,7 @@ function afficher() {
   const go = document.getElementById("go");
   if (go) go.addEventListener("click", () => devoiler(d.cadeau, go));
   if (!ouvert(actuel)) { tic(); minuteur = setInterval(tic, 1000); }
+  if (window.apresAffichage) window.apresAffichage(actuel);
 }
 
 function tic() {
@@ -276,6 +355,7 @@ function devoilerBonus(b, bouton) {
 }
 
 function devoiler(c, bouton) {
+  if (c.experience && window.ouvrirExperience) { window.ouvrirExperience(c.experience); return; }
   const zone = document.getElementById("cadeau");
   const infos = (c.infos || []).filter(r => r[1]).map(r => `<li><b>${esc(r[0])}</b>${esc(r[1])}</li>`).join("");
   const carte = c.titre ? `<div class="gcard"><div class="gl">Ton cadeau ${actuel.de}</div>
@@ -353,7 +433,7 @@ window.addEventListener("hashchange", afficher);
 afficher();
 
 /* ===== Mise à jour automatique ===== */
-const BUILD = "d8f8d5c6e773";
+const BUILD = "1c05907fd7c0";
 (function () {
   async function verifier() {
     if (document.visibilityState !== "visible") return;
@@ -430,6 +510,215 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
       ecran.appendChild(f);
     }
   }
+})();
+</script>
+
+<div class="dc" id="dc" hidden>
+  <div class="barre"><button type="button" id="dc-retour" aria-label="Retour">←</button>
+    <div class="etapes"><i></i><i></i><i></i><i></i></div>
+    <button type="button" id="dc-fermer" aria-label="Fermer">×</button></div>
+
+  <section class="pg" data-p="1">
+    <div class="kick">Décembre</div>
+    <p class="lettre"><b>Milena,</b> ce mois de novembre était super à tes côtés, encore bon anniversaire (1 mois trop tard) et je sens que tu es sur la pente montante…</p>
+    <figure class="portrait"><img src="assets/dec-moi.webp" alt="Youb"></figure>
+    <button class="suite" type="button" data-va="2">CONTINUER →</button>
+  </section>
+
+  <section class="pg" data-p="2" hidden>
+    <p class="intro">Pour ce mois de décembre… sans surprise vu ta perspicacité sur l'énigme :</p>
+    <div class="scene"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice">
+  <polygon points="0,190 70,120 120,150 190,80 250,135 310,95 400,150 400,190" fill="#e9f3fb"/>
+  <polygon points="190,80 172,98 208,98" fill="#fff"/><polygon points="310,95 296,108 324,108" fill="#fff"/>
+  <line x1="-20" y1="150" x2="420" y2="20" stroke="#111" stroke-width="3"/>
+  <g class="cabine"><g transform="translate(120,70)">
+    <line x1="40" y1="0" x2="40" y2="26" stroke="#111" stroke-width="4"/><circle cx="40" cy="0" r="6" fill="#111"/>
+    <rect x="6" y="24" width="68" height="62" rx="14" fill="#f4f1ea" stroke="#111" stroke-width="4"/>
+    <rect x="14" y="32" width="23" height="24" rx="4" fill="#bfe1f6" stroke="#111" stroke-width="3"/>
+    <rect x="43" y="32" width="23" height="24" rx="4" fill="#bfe1f6" stroke="#111" stroke-width="3"/>
+    <rect x="9" y="60" width="62" height="9" fill="#D62828"/>
+    <path d="M9 60h62v9H9z" fill="url(#vichy)"/>
+  </g></g>
+  <defs><pattern id="vichy" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#fff"/><rect x="3" y="3" width="3" height="3" fill="#fff"/></pattern></defs>
+</svg></div>
+    <div class="gros" id="dc-gros"><span>On</span> <span>mange</span> <span>dans</span> <span>une</span> <span class="jaune">télécabine!</span></div>
+    <button class="suite apres" type="button" data-va="3">CONTINUER →</button>
+  </section>
+
+  <section class="pg" data-p="3" hidden>
+    <div class="kick">Ton cadeau de décembre</div>
+    <h2>Les télécabines du Grütli</h2>
+    <div class="galerie" id="dc-galerie">
+      <img src="assets/dec-facade-soir.webp" alt=""><img src="assets/dec-interieur.webp" alt="">
+      <img src="assets/dec-facade-noel.webp" alt=""><img src="assets/dec-facade-jour.webp" alt="">
+    </div>
+    <div class="points" id="dc-points"><i class="ok"></i><i></i><i></i><i></i></div>
+    <p class="texte">Une fondue au fromage dans une vraie télécabine de Gstaad, en pleine vieille ville de Lausanne. Et c'est leur dernière saison!</p>
+    <a class="adresse" href="https://maps.apple.com/?q=Caf%C3%A9%20du%20Gr%C3%BCtli&amp;address=Rue%20de%20la%20Mercerie%204%2C%201003%20Lausanne" target="_blank" rel="noopener">
+      <img src="assets/dec-carte.webp" alt="Carte : Café du Grütli à Lausanne">
+      <div><span><b>Café du Grütli</b><span>Rue de la Mercerie 4, 1003 Lausanne</span></span><em>Itinéraire</em></div>
+    </a>
+    <button class="suite jaune" type="button" id="dc-reserver" data-va="4">RÉSERVER</button>
+  </section>
+
+  <section class="pg" data-p="4" hidden>
+    <div class="kick">Fondue en télécabine · Café du Grütli</div>
+    <h2>Choisis ta soirée</h2>
+    <div id="dc-cal"></div>
+    <div class="choisi" id="dc-choisi"></div>
+    <label class="dodo"><input type="checkbox" id="dc-dodo"><span class="case"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>On essaie de dormir ensemble le soir après</span></label>
+    <button class="suite" type="button" id="dc-confirmer" disabled>CONFIRMER LA RÉSERVATION</button>
+  </section>
+
+  <section class="pg" data-p="5" hidden>
+    <div class="kick">Réservation</div>
+    <h2>C'est réservé!</h2>
+    <div id="dc-billet"></div>
+    <p class="note">Youb s'occupe d'appeler le restaurant.</p>
+    <button class="suite" type="button" id="dc-fin">RETOUR À L'APPLI</button>
+    <button class="lien" type="button" data-va="3">Revoir les télécabines</button>
+  </section>
+</div>
+
+<script>
+/* ===== Décembre : réservation télécabine ===== */
+(function () {
+  const CANAL = "https://ntfy.sh/youbard-kdo-f006434082ec43b9";
+  const CLE = "kdo-resa-decembre";
+  const DATES = ["2026-12-11","2026-12-12","2026-12-18","2026-12-19","2026-12-25","2026-12-26","2027-01-08","2027-01-09","2027-01-15","2027-01-16"];
+  const JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+  const MOIS_N = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  const $ = id => document.getElementById(id);
+  const $dc = $("dc");
+  const lire = () => { try { return JSON.parse(localStorage.getItem(CLE) || "null"); } catch (e) { return null; } };
+  const ecrire = v => { try { v ? localStorage.setItem(CLE, JSON.stringify(v)) : localStorage.removeItem(CLE); } catch (e) {} };
+  const parts = iso => iso.split("-").map(Number);
+  function nomDate(iso, annee) {
+    const [y, m, d] = parts(iso);
+    const j = JOURS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+    return j.charAt(0).toUpperCase() + j.slice(1) + " " + (d === 1 ? "1er" : d) + " " + MOIS_N[m - 1] + (annee ? " " + y : "");
+  }
+  let page = 1, choix = null;
+
+  function aller(n) {
+    const resa = lire();
+    if (n === 4 && resa) n = 5;
+    page = n;
+    document.querySelectorAll("#dc .pg").forEach(p => {
+      const on = +p.dataset.p === n; p.hidden = !on; p.classList.toggle("entre", on);
+    });
+    document.querySelectorAll("#dc .etapes i").forEach((i, k) => i.classList.toggle("ok", k < Math.min(n, 4)));
+    $("dc-retour").hidden = (n === 1 || n === 5);
+    $("dc-reserver").textContent = resa ? "VOIR MA RÉSERVATION" : "RÉSERVER";
+    if (n === 2) { const g = $("dc-gros"); g.innerHTML = g.innerHTML; g.querySelectorAll("span").forEach((s, k) => s.style.animationDelay = (0.3 + k * 0.35) + "s"); }
+    if (n === 5) billet();
+    $dc.scrollTop = 0;
+  }
+  function billet() {
+    const r = lire(); if (!r) return;
+    $("dc-billet").innerHTML = `<div class="billet"><div class="h"><span>Ton billet</span><b>Fondue en télécabine</b></div><ul>
+      <li><span>Où</span>Café du Grütli, Lausanne</li>
+      <li><span>Quand</span>${nomDate(r.date, true)}, le soir</li>
+      <li><span>Après</span>${r.dodo ? "On essaie de dormir ensemble" : "Chacun rentre chez soi"}</li></ul></div>`;
+  }
+  function calendrier() {
+    const blocs = [[2026, 12], [2027, 1]].map(([y, m]) => {
+      const premier = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;     // lundi = 0
+      const nb = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      let h = `<div class="mois"><h3>${MOIS_N[m - 1]} ${y}</h3><div class="grille">` + "LMMJVSD".split("").map(j => `<span class="js">${j}</span>`).join("");
+      for (let k = 0; k < premier; k++) h += "<span></span>";
+      for (let d = 1; d <= nb; d++) {
+        const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        h += DATES.includes(iso) ? `<button type="button" data-d="${iso}">${d}</button>` : `<span>${d}</span>`;
+      }
+      return h + "</div></div>";
+    });
+    $("dc-cal").innerHTML = blocs.join("");
+    $("dc-cal").onclick = e => {
+      const b = e.target.closest("button[data-d]"); if (!b) return;
+      choix = b.dataset.d;
+      document.querySelectorAll("#dc-cal button").forEach(x => x.classList.toggle("sel", x === b));
+      $("dc-choisi").textContent = nomDate(choix, false) + ", le soir";
+      $("dc-confirmer").disabled = false;
+    };
+  }
+  async function envoyer(r) {
+    try {
+      const rep = await fetch(CANAL, {method: "POST",
+        body: "Réservation de Milena : " + nomDate(r.date, true) + " · après : " + (r.dodo ? "on essaie de dormir ensemble" : "chacun chez soi"),
+        headers: {"Title": "YOUBARD KDO - télécabine réservée", "Tags": "fork_and_knife,kdo-resa,kdo-d-" + r.date + ",kdo-dodo-" + (r.dodo ? 1 : 0),
+                  "Click": location.origin + location.pathname}});
+      return rep.ok;
+    } catch (e) { return false; }
+  }
+  async function lireCanal() {
+    try {
+      const r = await fetch(CANAL + "/json?poll=1&since=all", {cache: "no-store"});
+      if (!r.ok) return undefined;
+      let dernier = undefined;
+      for (const ligne of (await r.text()).split("\n")) {
+        if (!ligne.trim()) continue;
+        const m = JSON.parse(ligne);
+        if (m.event !== "message" || !m.tags) continue;
+        if (m.tags.includes("kdo-reset")) dernier = null;
+        const d = m.tags.find(t => t.startsWith("kdo-d-"));
+        if (m.tags.includes("kdo-resa") && d) dernier = {date: d.slice(6), dodo: m.tags.includes("kdo-dodo-1"), envoye: true};
+      }
+      return dernier;
+    } catch (e) { return undefined; }
+  }
+
+  // résumé sous l'énigme de décembre, dans l'appli
+  window.apresAffichage = function (m) {
+    if (!m || m.cle !== "decembre" || !ouvert(m)) return;
+    const go = document.getElementById("go");
+    const r = lire();
+    if (go && r) go.querySelector("span").textContent = "REVOIR MON CADEAU";
+    const vue = document.querySelector("#vue .view");
+    if (r && vue && !vue.querySelector(".resa-mini"))
+      vue.insertAdjacentHTML("beforeend", `<div class="resa-mini"><i></i><div><span>Ta réservation</span><b>Télécabine · ${nomDate(r.date, false)}</b></div></div>`);
+  };
+  window.ouvrirExperience = function (nom) {
+    if (nom !== "telecabine") return;
+    $dc.hidden = false; document.body.style.overflow = "hidden"; aller(1);
+  };
+
+  document.querySelectorAll("#dc [data-va]").forEach(b => b.addEventListener("click", () => aller(+b.dataset.va)));
+  $("dc-retour").onclick = () => aller(Math.max(1, page - 1));
+  const fermer = () => { $dc.hidden = true; document.body.style.overflow = ""; if (typeof afficher === "function") afficher(); };
+  $("dc-fermer").onclick = fermer; $("dc-fin").onclick = fermer;
+  $("dc-confirmer").onclick = async () => {
+    if (!choix) return;
+    const r = {date: choix, dodo: $("dc-dodo").checked, envoye: false};
+    ecrire(r); aller(5);
+    if (typeof confettis === "function") confettis();
+    if (await envoyer(r)) { r.envoye = true; ecrire(r); }
+  };
+  const gal = $("dc-galerie");
+  gal.addEventListener("scroll", () => {
+    const k = Math.round(gal.scrollLeft / (gal.scrollWidth / gal.children.length));
+    document.querySelectorAll("#dc-points i").forEach((i, n) => i.classList.toggle("ok", n === k));
+  }, {passive: true});
+  calendrier();
+
+  // remise à zéro (pour Youb) : ouvrir le site avec #resa-reset
+  if (location.hash === "#resa-reset") {
+    ecrire(null);
+    fetch(CANAL, {method: "POST", body: "Réservation remise à zéro", headers: {"Tags": "kdo-reset"}}).catch(() => {});
+    history.replaceState(null, "", location.pathname);
+  }
+  const local = lire();
+  if (local && !local.envoye) envoyer(local).then(ok => { if (ok) { local.envoye = true; ecrire(local); } });
+  if (typeof actuel !== "undefined") window.apresAffichage(actuel);
+  async function synchro() {
+    const distant = await lireCanal();
+    if (distant === undefined) return;
+    const l = lire();
+    if (distant && (!l || l.date !== distant.date || l.dodo !== distant.dodo)) { ecrire(distant); if (typeof afficher === "function" && $dc.hidden) afficher(); }
+    if (distant === null && l && l.envoye) { ecrire(null); if (typeof afficher === "function" && $dc.hidden) afficher(); }
+  }
+  synchro();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") synchro(); });
 })();
 </script>
 </body>
