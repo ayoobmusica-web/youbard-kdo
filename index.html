@@ -114,6 +114,22 @@ main{padding:0 24px;text-align:center}
 @keyframes nudge{0%,80%,100%{transform:none}86%{transform:scale(1.06)}92%{transform:scale(.98)}}
 @keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* ===== Écran d'attente (cadeau en préparation) ===== */
+.attente{position:fixed;inset:0;z-index:80;background:#FFD43B;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.attente[hidden]{display:none}
+.attente .bx{position:relative;z-index:2;max-width:440px;width:100%;padding:24px 22px 30px}
+.attente .am{font:700 15px 'Gravur';letter-spacing:.16em;text-transform:uppercase}
+.attente img{display:block;height:46vh;max-height:430px;width:auto;margin:12px auto 0;animation:balance 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.attente h1{font:900 44px/.98 'Gravur';text-transform:uppercase;margin-top:16px;text-wrap:balance}
+.attente p{font:700 19px/1.3 'Gravur';margin-top:12px;text-wrap:balance}
+.attente .pts{display:flex;justify-content:center;gap:9px;margin-top:18px}
+.attente .pts i{width:12px;height:12px;border-radius:50%;background:#111;animation:pt 1.2s ease-in-out infinite}
+.attente .pts i:nth-child(2){animation-delay:.2s}.attente .pts i:nth-child(3){animation-delay:.4s}
+.attente .flocon{position:absolute;top:-20px;z-index:1;border-radius:50%;background:#fff;opacity:.85;animation:neige linear infinite}
+@keyframes balance{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes pt{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
+@keyframes neige{to{transform:translate3d(var(--dx),110vh,0)}}
 </style>
 </head>
 <body>
@@ -129,7 +145,7 @@ main{padding:0 24px;text-align:center}
     <button class="ib" id="installer-ok" type="button" hidden>Installer</button>
     <button class="ix" id="installer-x" type="button" aria-label="Fermer">×</button>
   </div>
-  <div class="ver">v9</div>
+  <div class="ver">v10</div>
 </div>
 
 <script>
@@ -337,7 +353,7 @@ window.addEventListener("hashchange", afficher);
 afficher();
 
 /* ===== Mise à jour automatique ===== */
-const BUILD = "4f0fa7b28f15";
+const BUILD = "d8f8d5c6e773";
 (function () {
   async function verifier() {
     if (document.visibilityState !== "visible") return;
@@ -381,6 +397,39 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
     $ok.hidden = false; $b.hidden = false;
   });
   $ok.onclick = async () => { if (!invite) return; invite.prompt(); await invite.userChoice.catch(() => {}); invite = null; $b.hidden = true; };
+})();
+</script>
+
+<div class="attente" id="attente" hidden aria-live="polite">
+  <div class="bx">
+    <div class="am" id="attente-mois">YOUBARD KDO</div>
+    <img src="assets/moi-noel.webp" alt="">
+    <h1>Ton cadeau est en train d'être préparé…</h1>
+    <p>Les lutins s'activent. Reviens un peu plus tard!</p>
+    <div class="pts"><i></i><i></i><i></i></div>
+  </div>
+</div>
+<script>
+/* ===== Écran d'attente : le mois en cours est ouvert mais son cadeau n'est pas encore en ligne ===== */
+(function () {
+  const m = moisDuMoment();
+  const d = KDO[m.cle] || {};
+  if (!ouvert(m) || d.cadeau) return;
+  const ecran = document.getElementById("attente");
+  document.getElementById("attente-mois").textContent = "YOUBARD KDO · " + m.nom.toUpperCase();
+  ecran.hidden = false;
+  document.documentElement.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
+  if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    for (let i = 0; i < 26; i++) {
+      const f = document.createElement("i");
+      const t = 3 + Math.random() * 6;
+      f.className = "flocon";
+      f.style.cssText = `left:${Math.random() * 100}%;width:${t}px;height:${t}px;` +
+        `animation-duration:${6 + Math.random() * 7}s;animation-delay:${-Math.random() * 10}s;--dx:${(Math.random() - .5) * 80}px`;
+      ecran.appendChild(f);
+    }
+  }
 })();
 </script>
 </body>
