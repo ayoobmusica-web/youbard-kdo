@@ -223,7 +223,7 @@ main{padding:0 24px;text-align:center}
     <button class="ib" id="installer-ok" type="button" hidden>Installer</button>
     <button class="ix" id="installer-x" type="button" aria-label="Fermer">×</button>
   </div>
-  <div class="ver">v11</div>
+  <div class="ver">v12</div>
 </div>
 
 <script>
@@ -433,7 +433,7 @@ window.addEventListener("hashchange", afficher);
 afficher();
 
 /* ===== Mise à jour automatique ===== */
-const BUILD = "1c05907fd7c0";
+const BUILD = "d97f59985b42";
 (function () {
   async function verifier() {
     if (document.visibilityState !== "visible") return;
@@ -642,12 +642,12 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
       $("dc-confirmer").disabled = false;
     };
   }
-  async function envoyer(r) {
+  async function envoyer(r, rappel) {
     try {
       const rep = await fetch(CANAL, {method: "POST",
-        body: "Réservation de Milena : " + nomDate(r.date, true) + " · après : " + (r.dodo ? "on essaie de dormir ensemble" : "chacun chez soi"),
+        body: (rappel ? "(rappel) " : "") + "Réservation de Milena : " + nomDate(r.date, true) + " · après : " + (r.dodo ? "on essaie de dormir ensemble" : "chacun chez soi"),
         headers: {"Title": "YOUBARD KDO - télécabine réservée", "Tags": "fork_and_knife,kdo-resa,kdo-d-" + r.date + ",kdo-dodo-" + (r.dodo ? 1 : 0),
-                  "Click": location.origin + location.pathname}});
+                  "Click": location.origin + location.pathname, "Priority": rappel ? "1" : "4"}});
       return rep.ok;
     } catch (e) { return false; }
   }
@@ -655,16 +655,16 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
     try {
       const r = await fetch(CANAL + "/json?poll=1&since=all", {cache: "no-store"});
       if (!r.ok) return undefined;
-      let dernier = undefined;
+      const etat = {resa: null, reset: false};
       for (const ligne of (await r.text()).split("\n")) {
         if (!ligne.trim()) continue;
         const m = JSON.parse(ligne);
         if (m.event !== "message" || !m.tags) continue;
-        if (m.tags.includes("kdo-reset")) dernier = null;
+        if (m.tags.includes("kdo-reset")) { etat.resa = null; etat.reset = true; }
         const d = m.tags.find(t => t.startsWith("kdo-d-"));
-        if (m.tags.includes("kdo-resa") && d) dernier = {date: d.slice(6), dodo: m.tags.includes("kdo-dodo-1"), envoye: true};
+        if (m.tags.includes("kdo-resa") && d) { etat.resa = {date: d.slice(6), dodo: m.tags.includes("kdo-dodo-1"), envoye: true}; etat.reset = false; }
       }
-      return dernier;
+      return etat;
     } catch (e) { return undefined; }
   }
 
@@ -676,7 +676,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
     if (go && r) go.querySelector("span").textContent = "REVOIR MON CADEAU";
     const vue = document.querySelector("#vue .view");
     if (r && vue && !vue.querySelector(".resa-mini"))
-      vue.insertAdjacentHTML("beforeend", `<div class="resa-mini"><i></i><div><span>Ta réservation</span><b>Télécabine · ${nomDate(r.date, false)}</b></div></div>`);
+      vue.insertAdjacentHTML("beforeend", `<div class="resa-mini"><i></i><div><span>Réservation confirmée</span><b>Télécabine · ${nomDate(r.date, false)}</b><span style="margin-top:4px">${r.dodo ? "On essaie de dormir ensemble après" : "Pas de dodo ensemble prévu"}</span></div></div>`);
   };
   window.ouvrirExperience = function (nom) {
     if (nom !== "telecabine") return;
@@ -710,12 +710,16 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
   const local = lire();
   if (local && !local.envoye) envoyer(local).then(ok => { if (ok) { local.envoye = true; ecrire(local); } });
   if (typeof actuel !== "undefined") window.apresAffichage(actuel);
+  // La réservation reste gravée sur chaque téléphone qui l'a vue, et elle est republiée
+  // discrètement si le canal l'a oubliée (le service gratuit ne garde les messages que 12 h).
   async function synchro() {
-    const distant = await lireCanal();
-    if (distant === undefined) return;
+    const etat = await lireCanal();
+    if (!etat) return;
     const l = lire();
-    if (distant && (!l || l.date !== distant.date || l.dodo !== distant.dodo)) { ecrire(distant); if (typeof afficher === "function" && $dc.hidden) afficher(); }
-    if (distant === null && l && l.envoye) { ecrire(null); if (typeof afficher === "function" && $dc.hidden) afficher(); }
+    const rafraichir = () => { if (typeof afficher === "function" && $dc.hidden) afficher(); };
+    if (etat.resa) { if (!l || l.date !== etat.resa.date || l.dodo !== etat.resa.dodo) { ecrire(etat.resa); rafraichir(); } }
+    else if (etat.reset) { if (l && l.envoye) { ecrire(null); rafraichir(); } }
+    else if (l) { envoyer(l, true); }
   }
   synchro();
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") synchro(); });
